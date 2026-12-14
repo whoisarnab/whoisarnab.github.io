@@ -56,7 +56,7 @@ portfolio/
 ## 🌍 Connect With Me
 
 - **LinkedIn:** [Arnab Pratim Barman](https://www.linkedin.com/in/arnabpratimbarman/)
-- **GitHub:** [Your GitHub Profile](YOUR_GITHUB_URL)
+- **GitHub:** [Your GitHub Profile](https://github.com/whoisarnab)
 - **Portfolio:** [Visit My Website](YOUR_PORTFOLIO_URL)
 - **Email:** YOUR_EMAIL
 
