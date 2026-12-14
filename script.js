@@ -1,101 +1,64 @@
-const form = document.querySelector("#task-form");
-const input = document.querySelector("#task-input");
-const taskList = document.querySelector("#task-list");
-const taskCount = document.querySelector("#task-count");
-const storageKey = "little-lists-tasks";
+const year = document.querySelector('#year');
+if (year) year.textContent = new Date().getFullYear();
 
-let tasks = [];
-
-try {
-  const savedTasks = JSON.parse(localStorage.getItem(storageKey) || "[]");
-  if (Array.isArray(savedTasks)) {
-    tasks = savedTasks.filter(
-      (task) =>
-        task &&
-        typeof task.text === "string" &&
-        typeof task.done === "boolean" &&
-        typeof task.id === "string",
-    );
-  }
-} catch (error) {
-  console.warn("Could not load saved demo tasks.", error);
-}
-
-function saveTasks() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(tasks));
-  } catch (error) {
-    console.warn("Could not save demo tasks in this browser.", error);
-  }
-}
-
-function renderTasks() {
-  taskList.replaceChildren();
-
-  if (tasks.length === 0) {
-    const emptyState = document.createElement("li");
-    emptyState.className = "empty-state";
-    emptyState.textContent = "Your next small win starts here.";
-    taskList.append(emptyState);
-  }
-
-  tasks.forEach((task) => {
-    const item = document.createElement("li");
-    item.classList.toggle("task-done", task.done);
-
-    const check = document.createElement("button");
-    check.className = "task-check";
-    check.type = "button";
-    check.setAttribute("aria-label", `${task.done ? "Mark incomplete" : "Complete"}: ${task.text}`);
-    check.setAttribute("aria-pressed", String(task.done));
-    check.textContent = "✓";
-    check.addEventListener("click", () => {
-      task.done = !task.done;
-      saveTasks();
-      renderTasks();
-    });
-
-    const text = document.createElement("span");
-    text.className = "task-text";
-    text.textContent = task.text;
-
-    const remove = document.createElement("button");
-    remove.className = "task-delete";
-    remove.type = "button";
-    remove.setAttribute("aria-label", `Remove: ${task.text}`);
-    remove.textContent = "×";
-    remove.addEventListener("click", () => {
-      tasks = tasks.filter((itemTask) => itemTask.id !== task.id);
-      saveTasks();
-      renderTasks();
-    });
-
-    item.append(check, text, remove);
-    taskList.append(item);
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#main-nav');
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   });
-
-  const completed = tasks.filter((task) => task.done).length;
-  taskCount.textContent = `${completed} / ${tasks.length}`;
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navigation.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+    });
+  });
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const text = input.value.trim();
-  if (!text) {
-    input.focus();
-    return;
+// Update this number whenever your combined DSA/problem-solving total changes.
+const portfolioStats = {
+  dsaSolved: 0 // Replace 0 with your actual total solved questions.
+};
+
+const statValues = {
+  dsa: Math.max(0, Number(portfolioStats.dsaSolved) || 0),
+  projects: document.querySelectorAll('.project-card').length,
+  achievements: document.querySelectorAll('.recognition-column .timeline-item').length,
+  certifications: document.querySelectorAll('.certification-card').length
+};
+
+function animateCounter(element, target) {
+  const duration = 1100;
+  const startTime = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = Math.round(target * eased).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+document.querySelectorAll('[data-stat]').forEach((element) => {
+  const key = element.dataset.stat;
+  if (Object.prototype.hasOwnProperty.call(statValues, key)) {
+    animateCounter(element, statValues[key]);
   }
-
-  tasks.push({ id: crypto.randomUUID(), text, done: false });
-  input.value = "";
-  saveTasks();
-  renderTasks();
-  input.focus();
 });
 
-document.querySelector("#focus-demo").addEventListener("click", () => {
-  document.querySelector("#task-input").focus();
-});
-
-document.querySelector("#year").textContent = new Date().getFullYear();
-renderTasks();
+// Highlight the section currently being viewed.
+const sectionLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+const observedSections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sectionLinks.forEach(link => link.toggleAttribute('aria-current', link.hash === `#${entry.target.id}`));
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px' });
+  observedSections.forEach(section => sectionObserver.observe(section));
+}
