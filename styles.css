@@ -293,3 +293,54 @@ body { overflow-x: hidden; }
   .project-info { padding-inline: 16px; }
   .certification-card { flex-direction: column; }
 }
+
+/* Slightly compact the Google Student Ambassador certificate card only. */
+@media (min-width: 821px) {
+  .certification-card { min-height: 230px; padding: 30px; gap: 18px; }
+  .certification-content h3 { font-size: 20px; }
+  .certification-content > p:not(.certification-issuer) { font-size: 13px; }
+  .certification-meta { margin-top: 15px; }
+}
+
+/* Center the About copy on phone-sized screens without changing its layout size. */
+@media (max-width: 680px) {
+  .about-content { text-align: center; }
+  .about-lead,
+  .about-content > p:not(.about-lead) { text-align: center; }
+  .about-facts > div { align-items: center; text-align: center; }
+}
+
+/* Keep the three About facts in one horizontal row on phones. */
+@media (max-width: 560px) {
+  .about-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .about-facts > div {
+    min-width: 0;
+    align-items: center;
+    text-align: center;
+    gap: 7px;
+  }
+  .fact-label {
+    font-size: 8px;
+    letter-spacing: .55px;
+  }
+  .about-facts strong {
+    font-size: clamp(8px, 2.45vw, 10px);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep the About section title on a single horizontal line on phones. */
+@media (max-width: 560px) {
+  .about-section .section-label h2 {
+    white-space: nowrap;
+    font-size: clamp(21px, 6.5vw, 30px);
+    letter-spacing: -.055em;
+    line-height: 1.2;
+  }
+  .about-section .section-label h2 br { display: none; }
+  .about-section .section-label h2 span { display: inline; }
+}
