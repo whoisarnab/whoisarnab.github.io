@@ -344,3 +344,73 @@ body { overflow-x: hidden; }
   .about-section .section-label h2 br { display: none; }
   .about-section .section-label h2 span { display: inline; }
 }
+
+/* Keep the complete hero code card visible within the first mobile screen. */
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 22px;
+    padding-bottom: 34px;
+    gap: 10px;
+  }
+  .hero-kicker { margin-top: 10px; }
+  .hero h1 {
+    margin: 6px 0 10px;
+    font-size: clamp(39px, 10vw, 54px);
+    line-height: .98;
+  }
+  .hero-description {
+    font-size: 12px;
+    line-height: 1.55;
+    max-width: 100%;
+    margin: 0;
+  }
+  .hero-actions { margin-top: 14px; gap: 8px; }
+  .hero-actions .button { padding: 10px 12px; font-size: 10px; }
+  .hero-proof {
+    margin-top: 13px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 12px;
+    font-size: 8px;
+  }
+  .hero-art {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    transform: none;
+  }
+  .code-window {
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+  }
+  .code-window-bar { height: 30px; padding-inline: 12px; }
+  .code-editor { padding: 8px 10px; }
+  .code-line {
+    min-height: 17px;
+    line-height: 1.45;
+    font-size: clamp(8px, 2.15vw, 9px);
+    gap: 8px;
+  }
+  .code-line i { width: 14px; }
+  .code-line-last { margin-top: 3px; }
+  .code-window-footer {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 10px;
+    font-size: clamp(5px, 1.55vw, 6px);
+    letter-spacing: .35px;
+  }
+  .float-chip { display: none; }
+  .scroll-cue { display: none; }
+}
+
+/* Keep the About section below the first mobile viewport. */
+@media (max-width: 560px) {
+  .hero {
+    min-height: calc(100svh - 72px);
+    align-content: center;
+  }
+}
