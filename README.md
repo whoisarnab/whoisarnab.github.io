@@ -57,7 +57,7 @@ portfolio/
 
 - **LinkedIn:** [Arnab Pratim Barman](https://www.linkedin.com/in/arnabpratimbarman/)
 - **GitHub:** [Your GitHub Profile](https://github.com/whoisarnab)
-- **Portfolio:** [Visit My Website](YOUR_PORTFOLIO_URL)
+- **Portfolio:** [Visit My Website](https://whoisarnab.github.io/)
 - **Email:** arnabbarman7979@gmail.com
 
 ## 📌 Future Goals
