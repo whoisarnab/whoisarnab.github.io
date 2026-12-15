@@ -18,16 +18,19 @@ if (menuButton && navigation) {
   });
 }
 
-// Update this number whenever your combined DSA/problem-solving total changes.
+// Update these numbers whenever your totals change.
 const portfolioStats = {
-  dsaSolved: 0 // Replace 0 with your actual total solved questions.
+  dsaSolved: 0, 
+  projectsBuilt: 3,
+  achievements: 3,
+  certifications: 1
 };
 
 const statValues = {
   dsa: Math.max(0, Number(portfolioStats.dsaSolved) || 0),
-  projects: document.querySelectorAll('.project-card').length,
-  achievements: document.querySelectorAll('.recognition-column .timeline-item').length,
-  certifications: document.querySelectorAll('.certification-card').length
+  projects: Math.max(0, Number(portfolioStats.projectsBuilt) || 0),
+  achievements: Math.max(0, Number(portfolioStats.achievements) || 0),
+  certifications: Math.max(0, Number(portfolioStats.certifications) || 0)
 };
 
 function animateCounter(element, target) {
